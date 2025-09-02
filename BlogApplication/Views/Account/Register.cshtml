@@ -1,0 +1,38 @@
+﻿@model Kullanici
+
+
+<form asp-action="Register" method="post">
+	<div>
+		<label>Ad</label>
+		<input asp-for="Ad" />
+		<span asp-validation-for="Ad"></span>
+	</div>
+	<div>
+		<label>Soyad</label>
+		<input asp-for="Soyad" />
+		<span asp-validation-for="Soyad"></span>
+	</div>
+	<div>
+		<label>Email</label>
+		<input asp-for="Email" />
+		<span asp-validation-for="Email"></span>
+	</div>
+	<div>
+		<label>Şifre</label>
+		<input asp-for="Sifre" />
+		<span asp-validation-for="Sifre"></span>
+	</div>
+	<div>
+		<label>Rol</label>
+		<select asp-for="Rol" class="form-control" />
+		<option value="Admin">Admin</option>
+		<option value="User">User</option>
+		</<select>
+		<span asp-validation-for="Rol"></span>
+	</div>
+	
+</form>
+<button type="submit">Kayıt Ol</button>
+@section Scripts {
+	@{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

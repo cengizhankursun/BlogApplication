@@ -1,0 +1,50 @@
+﻿@model Post
+
+
+@{
+	ViewData["Title"] = "Post Oluştur";
+}
+
+<h1>Yeni Post Oluştur</h1>
+
+<form asp-action="Create" method="post">
+	<div class="form-group">
+		<label asp-for="Baslik" class="control-label"></label>
+		<input asp-for="Baslik" class="form-control" />
+		<span asp-validation-for="Baslik" class="text-danger"></span>
+	</div>
+	<div class="form-group">
+		<label asp-for="AltBaslik" class="control-label"></label>
+		<input asp-for="AltBaslik" class="form-control" />
+		<span asp-validation-for="AltBaslik" class="text-danger"></span>
+	</div>
+	<div class="form-group">
+		<label asp-for="Icerik" class="control-label"></label>
+		<input asp-for="Icerik" class="form-control" />
+		<span asp-validation-for="Icerik" class="text-danger"></span>
+	</div>
+	<div class="form-group">
+		<label asp-for="PublishedDate" class="control-label"></label>
+		<input asp-for="PublishedDate" class="form-control" />
+		<span asp-validation-for="PublishedDate" class="text-danger"></span>
+	</div>
+	<div class="form-group">
+		<label asp-for="Yazar" class="control-label"></label>
+		<input asp-for="Yazar" class="form-control" />
+		<span asp-validation-for="Yazar" class="text-danger"></span>
+	</div>
+
+	<div class="form-check- mb-3">
+		<input asp-for="IsPublished" class="form-check-input" />
+		<label asp-for="IsPublished" class="form-check-label">Yayınla</label>
+	</div>
+
+	<button type="submit" class="btn btn-success">Kaydet</button>
+	<a asp-action="Index" class="btn btn-secondary">Geri</a>
+</form>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}

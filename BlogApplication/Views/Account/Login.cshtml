@@ -1,0 +1,12 @@
+﻿@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<div class="login-container">
+    <h2>Giriş Yap</h2>
+    <form asp-action="Login" method="post">
+        <input type="text" name="email" placeholder="Email" required />
+        <input type="password" name="sifre" placeholder="Şifre" required />
+        <button type="submit">Giriş Yap</button>
+    </form>
+</div>
